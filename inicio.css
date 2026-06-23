@@ -1,0 +1,748 @@
+/* ========================================= */
+/* INICIO.CSS */
+/* UNIVERSIDAD MAYOR DE BELGEC */
+/* ========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    linear-gradient(
+    135deg,
+    #001f6b,
+    #0038b8,
+    #0052ff
+    );
+
+    color:white;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+/* ========================================= */
+/* LOADER */
+/* ========================================= */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    135deg,
+    #001f6b,
+    #002f99
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.loader-contenido{
+
+    text-align:center;
+
+}
+
+.loader-contenido img{
+
+    width:130px;
+
+    margin-bottom:20px;
+
+    animation:girar 4s linear infinite;
+
+}
+
+@keyframes girar{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+.loader-contenido h2{
+
+    color:#ffd700;
+
+    margin-bottom:10px;
+
+}
+
+.barra{
+
+    width:300px;
+
+    height:12px;
+
+    background:white;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin:auto;
+
+    margin-top:20px;
+
+}
+
+.progreso{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+    90deg,
+    gold,
+    #fff4a3
+    );
+
+    animation:cargar 3s linear forwards;
+
+}
+
+@keyframes cargar{
+
+    from{
+        width:0%;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+/* ========================================= */
+/* HEADER */
+/* ========================================= */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.2);
+
+}
+
+.escudo,
+.logo{
+
+    width:90px;
+
+    transition:.5s;
+
+}
+
+.escudo:hover,
+.logo:hover{
+
+    transform:
+    scale(1.1)
+    rotate(5deg);
+
+}
+
+.titulo{
+
+    text-align:center;
+
+}
+
+.titulo h1{
+
+    color:#ffd700;
+
+    font-size:35px;
+
+}
+
+.titulo h2{
+
+    margin-top:10px;
+
+}
+
+.titulo p{
+
+    margin-top:5px;
+
+    opacity:.8;
+
+}
+
+/* ========================================= */
+/* MENU */
+/* ========================================= */
+
+nav{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    padding:20px;
+
+    background:
+    rgba(0,0,0,.15);
+
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:50px;
+
+    transition:.4s;
+
+    background:
+    rgba(255,255,255,.08);
+
+}
+
+nav a:hover{
+
+    background:gold;
+
+    color:#001f6b;
+
+    transform:translateY(-4px);
+
+}
+
+/* ========================================= */
+/* BIENVENIDA */
+/* ========================================= */
+
+.bienvenida{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+}
+
+.saludo-box{
+
+    max-width:900px;
+
+    margin:auto;
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    backdrop-filter:blur(15px);
+
+}
+
+#saludo{
+
+    color:gold;
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+/* ========================================= */
+/* HERO */
+/* ========================================= */
+
+.hero{
+
+    padding:60px 20px;
+
+    text-align:center;
+
+}
+
+.hero-contenido{
+
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+.hero h2{
+
+    font-size:40px;
+
+    color:gold;
+
+}
+
+.hero p{
+
+    margin-top:20px;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+/* ========================================= */
+/* SERVICIOS */
+/* ========================================= */
+
+.servicios{
+
+    padding:70px 20px;
+
+}
+
+.servicios h2{
+
+    text-align:center;
+
+    color:gold;
+
+    margin-bottom:40px;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    transition:.4s;
+
+    backdrop-filter:blur(15px);
+
+}
+
+.card:hover{
+
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+    0 0 30px rgba(255,215,0,.4);
+
+}
+
+.card h3{
+
+    margin-bottom:15px;
+
+    color:gold;
+
+}
+
+/* ========================================= */
+/* ESTADISTICAS */
+/* ========================================= */
+
+.estadisticas{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+    padding:70px 20px;
+
+}
+
+.estadistica{
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,.08);
+
+    padding:40px;
+
+    border-radius:25px;
+
+}
+
+.estadistica h2{
+
+    color:gold;
+
+    font-size:50px;
+
+}
+
+/* ========================================= */
+/* ACCESOS */
+/* ========================================= */
+
+.accesos{
+
+    padding:70px 20px;
+
+}
+
+.accesos h2{
+
+    text-align:center;
+
+    color:gold;
+
+    margin-bottom:40px;
+
+}
+
+.grid-accesos{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(200px,1fr));
+
+    gap:25px;
+
+}
+
+.grid-accesos a{
+
+    text-decoration:none;
+
+    color:white;
+
+}
+
+.acceso{
+
+    background:
+    rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    font-size:30px;
+
+    transition:.4s;
+
+}
+
+.acceso:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ========================================= */
+/* INFORMACION */
+/* ========================================= */
+
+.informacion,
+.mision,
+.vision,
+.valores,
+.contacto,
+.frase{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+}
+
+.informacion h2,
+.mision h2,
+.vision h2,
+.valores h2,
+.contacto h2{
+
+    color:gold;
+
+    margin-bottom:20px;
+
+}
+
+.informacion p,
+.mision p,
+.vision p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+}
+
+/* ========================================= */
+/* VALORES */
+/* ========================================= */
+
+.valores ul{
+
+    list-style:none;
+
+}
+
+.valores li{
+
+    margin:15px 0;
+
+    font-size:20px;
+
+}
+
+/* ========================================= */
+/* GALERIA */
+/* ========================================= */
+
+.galeria{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+}
+
+.galeria h2{
+
+    color:gold;
+
+    margin-bottom:30px;
+
+}
+
+.imagenes{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+.imagenes img{
+
+    width:280px;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+}
+
+.imagenes img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ========================================= */
+/* FRASE */
+/* ========================================= */
+
+.frase h2{
+
+    color:gold;
+
+    font-size:35px;
+
+}
+
+/* ========================================= */
+/* CONTACTO */
+/* ========================================= */
+
+.contacto p{
+
+    margin-top:10px;
+
+    font-size:18px;
+
+}
+
+/* ========================================= */
+/* FOOTER */
+/* ========================================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px;
+
+    background:
+    rgba(0,0,0,.25);
+
+}
+
+footer h3{
+
+    color:gold;
+
+    margin-bottom:10px;
+
+}
+
+/* ========================================= */
+/* ANIMACIONES */
+/* ========================================= */
+
+.card,
+.estadistica,
+.acceso,
+.saludo-box{
+
+    animation:aparecer 1s ease;
+
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+/* ========================================= */
+/* RESPONSIVE */
+/* ========================================= */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+    .titulo h1{
+
+        font-size:24px;
+
+    }
+
+    #saludo{
+
+        font-size:30px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    nav{
+
+        flex-direction:column;
+
+    }
+
+    .escudo,
+    .logo{
+
+        width:70px;
+
+    }
+
+    .hero h2{
+
+        font-size:28px;
+
+    }
+
+    .frase h2{
+
+        font-size:25px;
+
+    }
+
+}

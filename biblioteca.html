@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador Global de Libros - UNIVERSIDAD MAYOR DE BELGEC</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background-color: #f0f4f8; 
+            color: #1e293b; 
+            margin: 0; 
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Contenedor principal con decoración lateral */
+        .page-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            box-shadow: 0 0 50px rgba(0,0,0,0.05);
+            border-image: linear-gradient(to bottom, #d1a12d, #a26b00) 1;
+        }
+
+        /* HEADER FIJO CON ESCUDO Y TÍTULO */
+        header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            border-bottom: 2px solid rgba(162, 107, 0, 0.15);
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        h1 { 
+            color: #0f172a; 
+            margin: 0 0 5px 0; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        p.subtitle { 
+            color: #64748b; 
+            margin: 0; 
+            font-size: 14px;
+        }
+
+        /* Contenedor del escudo arriba a la derecha */
+        .escudo-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .escudo-img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .container { 
+            padding: 40px;
+            flex-grow: 1;
+        }
+        
+        .search-box { 
+            display: flex; 
+            gap: 10px; 
+            max-width: 600px; 
+            margin: 0 auto 30px auto; 
+        }
+        input[type="text"] { flex-grow: 1; padding: 14px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; outline: none; }
+        input[type="text"]:focus { border-color: #3b82f6; }
+        button { padding: 14px 28px; background-color: #d1a12d; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        button:hover { background-color: #a26b00; }
+
+        .loading { text-align: center; font-size: 18px; color: #64748b; display: none; margin: 20px 0; }
+        .grid-libros { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        
+        .card-libro { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; padding: 20px; border: 1px solid #e2e8f0; }
+        .portada-contenedor { height: 200px; display: flex; justify-content: center; align-items: center; background-color: #f1f5f9; margin-bottom: 15px; border-radius: 6px; }
+        .portada-img { max-height: 100%; max-width: 100%; object-fit: contain; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+        
+        .info-libro { flex-grow: 1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+        .titulo-libro { font-size: 16px; font-weight: bold; color: #0f172a; margin: 0 0 4px 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .meta { color: #475569; }
+        .meta-label { font-weight: 600; color: #64748b; }
+
+        .btn-descarga { display: block; text-align: center; background-color: #10b981; color: white; text-decoration: none; padding: 10px; margin-top: 15px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+        .btn-descarga:hover { background-color: #059669; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <header>
+        <div class="header-content">
+            <h1>📚 Buscador Global de Libros</h1>
+            <p class="subtitle">Encuentra portadas, autores, editoriales y enlaces de lectura instantáneos.</p>
+        </div>
+        
+        <div class="escudo-container">
+            <img class="escudo-img" src="escudo.jpeg" alt="Escudo">
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="inputBusqueda" placeholder="Escribe el nombre del libro..." onkeypress="if(event.key === 'Enter') buscarLibros()">
+            <button onclick="buscarLibros()">Buscar</button>
+        </div>
+
+        <div id="loading" class="loading">🔍 Conectando con Open Library...</div>
+        <div id="gridLibros" class="grid-libros"></div>
+    </div>
+</div>
+
+<script>
+    async function buscarLibros() {
+        const query = document.getElementById('inputBusqueda').value.trim();
+        const grid = document.getElementById('gridLibros');
+        const loading = document.getElementById('loading');
+
+        if (!query) {
+            alert("Por favor, ingresa el título de un libro.");
+            return;
+        }
+
+        loading.style.display = 'block';
+        grid.innerHTML = '';
+
+        // Usamos la API de Open Library que no bloquea por error 429
+        const url = `https://openlibrary.org/search.json?title=${encodeURIComponent(query)}&limit=12`;
+
+        try {
+            const response = await fetch(url);
+            
+            if (!response.ok) {
+                throw new Error(`Error HTTP: ${response.status}`);
+            }
+
+            const data = await response.json();
+            loading.style.display = 'none';
+
+            if (!data.docs || data.docs.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #ef4444; font-weight: bold;">No se encontraron resultados.</p>';
+                return;
+            }
+
+            data.docs.forEach(item => {
+                const titulo = item.title || "Título no disponible";
+                const autores = item.author_name ? item.author_name.join(', ') : "Autor no registrado";
+                const anio = item.first_publish_year || "Año desconocido";
+                const editorial = item.publisher ? item.publisher[0] : "Editorial no especificada";
+
+                let urlPortada = 'https://via.placeholder.com/128x192?text=Sin+Portada';
+                if (item.cover_i) {
+                    urlPortada = `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg`;
+                }
+
+                const urlDescarga = item.key ? `https://openlibrary.org${item.key}` : "#";
+
+                const card = document.createElement('div');
+                card.className = 'card-libro';
+                card.innerHTML = `
+                    <div class="portada-contenedor">
+                        <img class="portada-img" src="${urlPortada}" alt="Portada" onerror="this.src='https://via.placeholder.com/128x192?text=Sin+Portada'">
+                    </div>
+                    <div class="info-libro">
+                        <div class="titulo-libro" title="${titulo}">${titulo}</div>
+                        <div class="meta"><span class="meta-label">Autor:</span> ${autores}</div>
+                        <div class="meta"><span class="meta-label">Año:</span> ${anio}</div>
+                        <div class="meta"><span class="meta-label">Editorial:</span> ${editorial}</div>
+                    </div>
+                    <a href="${urlDescarga}" target="_blank" class="btn-descarga">📖 Ver Libro</a>
+                `;
+                grid.appendChild(card);
+            });
+
+        } catch (error) {
+            loading.style.display = 'none';
+            console.error("Error real:", error);
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #ef4444; font-weight: bold;">Error: ${error.message}</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>

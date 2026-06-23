@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Registro | Universidad Mayor de Belgec
+</title>
+
+<link rel="stylesheet"
+href="registro.css">
+
+<link rel="icon"
+href="escudo.jpeg">
+
+</head>
+
+<body>
+
+<!-- FONDO -->
+
+<div class="fondo"></div>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo-izquierda">
+
+<img
+src="escudo.jpeg"
+alt="Escudo"
+class="escudo">
+
+</div>
+
+<div class="titulo">
+
+<h1>
+UNIVERSIDAD MAYOR DE BELGEC
+</h1>
+
+<h2>
+Biblioteca Universitaria Digital
+</h2>
+
+<p>
+Registro de Usuarios
+</p>
+
+</div>
+
+<div class="logo-derecha">
+
+<img
+src="logo.jpeg"
+alt="Logo"
+class="logo">
+
+</div>
+
+</header>
+
+<!-- FORMULARIO -->
+
+<main>
+
+<div class="contenedor">
+
+<h2>
+Formulario de Registro
+</h2>
+
+<form id="registroForm">
+
+<!-- NOMBRE -->
+
+<div class="campo">
+
+<label>
+Nombre Completo
+</label>
+
+<input
+type="text"
+id="nombre"
+placeholder="Ingrese su nombre completo"
+required>
+
+</div>
+
+<!-- FECHA -->
+
+<div class="campo">
+
+<label>
+Fecha de Nacimiento
+</label>
+
+<input
+type="date"
+id="fechaNacimiento"
+required>
+
+</div>
+
+<!-- EDAD -->
+
+<div class="campo">
+
+<label>
+Edad
+</label>
+
+<input
+type="number"
+id="edad"
+readonly>
+
+</div>
+
+<!-- SEXO -->
+
+<div class="campo">
+
+<label>
+Sexo
+</label>
+
+<select id="sexo" required>
+
+<option value="">
+Seleccione
+</option>
+
+<option>
+Masculino
+</option>
+
+<option>
+Femenino
+</option>
+
+<option>
+Prefiero no indicar
+</option>
+
+</select>
+
+</div>
+
+<!-- CARRERA -->
+
+<div class="campo">
+
+<label>
+Carrera
+</label>
+
+<select id="carrera" required>
+
+<option value="">
+Seleccione
+</option>
+
+<option>
+Ingeniería de Sistemas
+</option>
+
+<option>
+Ingeniería Informática
+</option>
+
+<option>
+Ingeniería Industrial
+</option>
+
+<option>
+Administración de Empresas
+</option>
+
+<option>
+Contaduría Pública
+</option>
+
+<option>
+Derecho
+</option>
+
+<option>
+Arquitectura
+</option>
+
+<option>
+Medicina
+</option>
+
+<option>
+Enfermería
+</option>
+
+<option>
+Psicología
+</option>
+
+<option>
+Comunicación Social
+</option>
+
+<option>
+Educación
+</option>
+
+<option>
+Otro
+</option>
+
+</select>
+
+</div>
+
+<!-- SEMESTRE -->
+
+<div class="campo">
+
+<label>
+Semestre o Año
+</label>
+
+<input
+type="number"
+id="semestre"
+min="1"
+max="12"
+placeholder="Ejemplo: 5">
+
+</div>
+
+<!-- TELEFONO -->
+
+<div class="campo">
+
+<label>
+Teléfono
+</label>
+
+<input
+type="tel"
+id="telefono"
+placeholder="Ingrese su número">
+
+</div>
+
+<!-- CORREO -->
+
+<div class="campo">
+
+<label>
+Correo Electrónico
+</label>
+
+<input
+type="email"
+id="correo"
+placeholder="correo@ejemplo.com">
+
+</div>
+
+<!-- INFORMACION BIBLIOTECARIA -->
+
+<div class="campo">
+
+<label>
+Uso de Biblioteca
+</label>
+
+<select id="usoBiblioteca">
+
+<option>
+Consulta en sala
+</option>
+
+<option>
+Préstamo a domicilio
+</option>
+
+<option>
+Ambos
+</option>
+
+</select>
+
+</div>
+
+<div class="campo">
+
+<label>
+Información Adicional
+</label>
+
+<textarea
+id="informacion"
+placeholder="Escriba información adicional">
+</textarea>
+
+</div>
+
+<!-- CONDICIONES -->
+
+<div class="terminos">
+
+<label>
+
+<input
+type="checkbox"
+id="acepto"
+required>
+
+Acepto las condiciones y normas
+de la Biblioteca Universitaria.
+
+</label>
+
+</div>
+
+<!-- BOTON -->
+
+<div class="botones">
+
+<button
+type="submit"
+id="btnRegistro">
+
+REGISTRARME
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Universidad Mayor de Belgec
+</p>
+
+<p>
+Biblioteca Universitaria Digital
+</p>
+
+</footer>
+
+<script
+src="registro.js">
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,625 @@
+/* ========================================= */
+/* NOSOTROS.CSS */
+/* UNIVERSIDAD MAYOR DE BELGEC */
+/* VERSION DINAMICA PREMIUM */
+/* ========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    linear-gradient(
+    -45deg,
+    #001f5b,
+    #003cff,
+    #0066ff,
+    #00aaff
+    );
+
+    background-size:
+    400% 400%;
+
+    animation:
+    fondoAnimado 15s ease infinite;
+
+    color:white;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/* ========================================= */
+/* FONDO ANIMADO */
+/* ========================================= */
+
+@keyframes fondoAnimado{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* ========================================= */
+/* LOADER */
+/* ========================================= */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    background:#001f5b;
+
+    z-index:99999;
+
+}
+
+.loader-contenido img{
+
+    width:180px;
+
+    animation:
+    girar 5s linear infinite;
+
+}
+
+.loader-contenido h2{
+
+    margin-top:20px;
+
+    color:gold;
+
+}
+
+@keyframes girar{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* ========================================= */
+/* CORTINA */
+/* ========================================= */
+
+#cortina{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    135deg,
+    gold,
+    #003cff
+    );
+
+    z-index:99998;
+
+    transform:
+    translateY(-100%);
+
+}
+
+/* ========================================= */
+/* HEADER */
+/* ========================================= */
+
+header{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:30px;
+
+    padding:25px;
+
+    backdrop-filter:blur(15px);
+
+    background:
+    rgba(255,255,255,.08);
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,.2);
+
+}
+
+.logo img{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    border:4px solid gold;
+
+}
+
+.titulo{
+
+    text-align:center;
+
+}
+
+.titulo h1{
+
+    color:gold;
+
+    font-size:40px;
+
+    text-shadow:
+    0 0 15px gold;
+
+}
+
+.titulo h2{
+
+    margin-top:10px;
+
+}
+
+/* ========================================= */
+/* SALUDO */
+/* ========================================= */
+
+.saludo{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    animation:
+    aparecer 1.5s ease;
+
+}
+
+.saludo h1{
+
+    font-size:55px;
+
+    color:gold;
+
+    margin-bottom:15px;
+
+}
+
+.saludo p{
+
+    font-size:22px;
+
+}
+
+/* ========================================= */
+/* DIRECTOR */
+/* ========================================= */
+
+.director{
+
+    padding:80px 20px;
+
+    text-align:center;
+
+}
+
+.director h2{
+
+    color:gold;
+
+    margin-bottom:30px;
+
+    font-size:40px;
+
+}
+
+.tarjeta-director{
+
+    max-width:700px;
+
+    margin:auto;
+
+    background:
+    rgba(255,255,255,.1);
+
+    backdrop-filter:blur(20px);
+
+    border:
+    3px solid gold;
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:
+    0 0 35px gold;
+
+    transition:.6s;
+
+}
+
+.tarjeta-director:hover{
+
+    transform:
+    scale(1.04);
+
+}
+
+.tarjeta-director img{
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    border:6px solid gold;
+
+}
+
+.tarjeta-director h3{
+
+    margin-top:20px;
+
+    color:gold;
+
+    font-size:35px;
+
+}
+
+/* ========================================= */
+/* EQUIPO */
+/* ========================================= */
+
+.equipo{
+
+    padding:80px 20px;
+
+}
+
+.equipo h2{
+
+    text-align:center;
+
+    color:gold;
+
+    font-size:45px;
+
+    margin-bottom:50px;
+
+}
+
+.equipo-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.miembro{
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.6s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.miembro::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-100%;
+
+    left:-100%;
+
+    width:200%;
+
+    height:200%;
+
+    background:
+    linear-gradient(
+    transparent,
+    rgba(255,255,255,.2),
+    transparent
+    );
+
+    transform:
+    rotate(45deg);
+
+}
+
+.miembro:hover::before{
+
+    animation:
+    brillo 1s linear;
+
+}
+
+@keyframes brillo{
+
+    from{
+        left:-100%;
+    }
+
+    to{
+        left:100%;
+    }
+
+}
+
+.miembro:hover{
+
+    transform:
+    translateY(-15px)
+    scale(1.03);
+
+}
+
+.miembro img{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    border:4px solid white;
+
+    object-fit:cover;
+
+}
+
+.miembro h3{
+
+    color:gold;
+
+    margin-top:15px;
+
+}
+
+.miembro p{
+
+    margin-top:10px;
+
+}
+
+/* ========================================= */
+/* HISTORIA */
+/* ========================================= */
+
+.historia,
+.mision,
+.vision{
+
+    padding:70px 20px;
+
+    text-align:center;
+
+}
+
+.historia h2,
+.mision h2,
+.vision h2{
+
+    color:gold;
+
+    margin-bottom:20px;
+
+}
+
+.historia p,
+.mision p,
+.vision p{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+    font-size:18px;
+
+}
+
+/* ========================================= */
+/* CONTACTO */
+/* ========================================= */
+
+.contacto{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+}
+
+.contacto h2{
+
+    color:gold;
+
+    margin-bottom:20px;
+
+}
+
+.contacto p{
+
+    margin:10px;
+
+    font-size:20px;
+
+}
+
+/* ========================================= */
+/* FOOTER */
+/* ========================================= */
+
+footer{
+
+    background:
+    rgba(0,0,0,.3);
+
+    text-align:center;
+
+    padding:40px;
+
+    margin-top:60px;
+
+}
+
+footer h3{
+
+    color:gold;
+
+    margin-bottom:10px;
+
+}
+
+/* ========================================= */
+/* ANIMACIONES */
+/* ========================================= */
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+.saludo,
+.historia,
+.mision,
+.vision,
+.miembro,
+.tarjeta-director{
+
+    animation:
+    aparecer 1.2s ease;
+
+}
+
+/* ========================================= */
+/* RESPONSIVE */
+/* ========================================= */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+    }
+
+    .titulo h1{
+
+        font-size:28px;
+
+    }
+
+    .saludo h1{
+
+        font-size:35px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .logo img{
+
+        width:90px;
+        height:90px;
+
+    }
+
+    .tarjeta-director img{
+
+        width:150px;
+        height:150px;
+
+    }
+
+    .miembro img{
+
+        width:130px;
+        height:130px;
+
+    }
+
+}
